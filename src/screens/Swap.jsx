@@ -27,7 +27,8 @@ export default function Swap({ me, backend, onSwapCode, busy, error }) {
 
       {tab === 'show' ? (
         <div className="qr-card">
-          <div className="qr-ducks"><Duck color={me.homeColor} size={52} /><span>{COLORS[me.homeColor].name}</span></div>
+          <span className="kicker">צבע הבית: {COLORS[me.homeColor].name}</span>
+          <div className="qr-ducks"><Duck color={me.homeColor} size={64} /></div>
           {qr && <img src={qr} alt="קוד החלפה" className="qr" />}
           <div className="code">{me.code}</div>
           <p className="muted">תנו לחבר/ת הקהילה לסרוק</p>
@@ -47,7 +48,7 @@ export default function Swap({ me, backend, onSwapCode, busy, error }) {
 
       {backend.mode === 'demo' && (
         <button className="btn btn-ghost wide" disabled={busy} onClick={() => onSwapCode('__demo__')}>
-          🎲 הדגמה: החלפה עם משתתף אקראי
+          הדגמה: החלפה עם משתתף אקראי
         </button>
       )}
     </div>

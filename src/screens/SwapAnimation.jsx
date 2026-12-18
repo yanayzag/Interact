@@ -24,13 +24,14 @@ export default function SwapAnimation({ swap, me, onSelfie, onClose }) {
           <div className="slot-l"><div className="mover"><Duck color={swap.gave} size={130} /></div></div>
           <div className="slot-r"><div className="mover"><Duck color={swap.got} size={130} flip /></div></div>
         </div>
-        <div className="hearts">✦</div>
+        <div className="hearts" />
       </div>
       <div className="reveal">
-        <div className="reveal-duck"><Duck color={swap.got} size={170} /></div>
-        <h2>קיבלת ברווז {got.name}!</h2>
-        <p>{first ? 'צבע חדש לאוסף 🎉' : 'עוד אחד לאוסף'} · מ{swap.withName}</p>
-        <button className="btn btn-light" onClick={onSelfie}>📸 סלפי ביחד לקהילה</button>
+        <span className="kicker">{first ? 'צבע חדש לאוסף!' : 'החלפה הצליחה'}</span>
+        <div className="reveal-duck"><Duck color={swap.got} size={190} /></div>
+        <h2>קיבלת ברווז <em>{got.name}</em></h2>
+        <p>מ{swap.withName} · נתת ברווז {COLORS[swap.gave].name}</p>
+        <button className="btn btn-yellow" onClick={onSelfie}>סלפי ביחד לקהילה</button>
         <button className="btn-link light" onClick={onClose}>אחר כך</button>
       </div>
     </div>

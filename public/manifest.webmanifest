@@ -3,9 +3,9 @@
   "short_name": "ברווזים",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1B4DDB",
-  "theme_color": "#1B4DDB",
+  "background_color": "#0B0B10",
+  "theme_color": "#0B0B10",
   "dir": "rtl",
   "lang": "he",
-  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "icons": [{ "src": "/icon.png", "sizes": "256x256", "type": "image/png" }]
 }

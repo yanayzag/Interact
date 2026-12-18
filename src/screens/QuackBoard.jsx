@@ -25,16 +25,16 @@ export default function QuackBoard({ me, backend }) {
   };
   return (
     <div className="screen board-screen">
-      <h2 className="screen-title">קווק בורד</h2>
-      <form className="card compose" onSubmit={post}>
+      <div className="screen-head"><span className="kicker">מי מחפש מה?</span><h2 className="screen-title">קווק <em>בורד</em></h2></div>
+      <form className="card compose sh-b" onSubmit={post}>
         <div className="want-row">
           <span className="muted">מחפש/ת:</span>
           {missing.map((c) => (
             <button type="button" key={c.id} className={`chip ${want === c.id ? 'on' : ''}`} style={{ '--c': c.base }} onClick={() => setWant(want === c.id ? null : c.id)}>
-              <Duck color={c.id} size={26} />
+              <Duck color={c.id} size={36} />
             </button>
           ))}
-          {!missing.length && <span className="muted">יש לך הכול 🏆</span>}
+          {!missing.length && <span className="muted">יש לך את כל הצבעים</span>}
         </div>
         <div className="compose-row">
           <input value={text} onChange={(e) => setText(e.target.value)} maxLength={140} placeholder="איפה את/ה? מה חסר לך?" />
@@ -49,8 +49,8 @@ export default function QuackBoard({ me, backend }) {
               <div className="quack-head"><b>{q.name}</b><span className="muted">{ago(q.at)}</span></div>
               <p>{q.text}</p>
               <div className="quack-tags">
-                {q.want != null && <span className="tag" style={{ '--c': COLORS[q.want].base }}>מחפש/ת {COLORS[q.want].name}</span>}
-                <span className="tag soft" style={{ '--c': COLORS[q.homeColor].base }}>מחלק/ת {COLORS[q.homeColor].name}</span>
+                {q.want != null && <span className="tag want" style={{ '--c': COLORS[q.want].base }}>מחפש/ת {COLORS[q.want].name}</span>}
+                <span className="tag" style={{ '--c': COLORS[q.homeColor].base }}>מחלק/ת {COLORS[q.homeColor].name}</span>
               </div>
             </div>
             {q.uid === me.uid && <button className="icon-btn small" onClick={() => backend.deleteQuack(q.id)} aria-label="מחיקה">✕</button>}

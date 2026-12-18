@@ -84,7 +84,7 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <Logo height={26} />
-        <div className="event-mini">{EVENT.dateLabel} · {EVENT.place}</div>
+        <div className="event-mini"><b>{EVENT.dateLabel}</b> · {EVENT.place}</div>
         <button className="avatar-btn" onClick={() => confirm('להתנתק?') && backend.signOut()} aria-label="חשבון">
           <Avatar name={me.name} photo={me.photo} color={me.homeColor} size={32} />
         </button>

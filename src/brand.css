@@ -1,12 +1,25 @@
-/* ---- LearnIN brand tokens: swap these to match the official brand book ---- */
+/* ---- LearnIN design tokens (from the LearnIN design system, "Dark · deck" theme) ---- */
 :root {
-  --brand: #1B4DDB;        /* the one dominant colour */
-  --brand-dark: #0B1F5C;
-  --brand-soft: #E8EEFF;
-  --ink: #0E1630;
-  --muted: #6B7590;
-  --bg: #F4F6FB;
-  --card: #FFFFFF;
-  --radius: 20px;
-  --font: 'Rubik', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --bg: #0B0B10;
+  --surface: #17171F;
+  --surface-muted: #2A2A35;
+  --ink: #FFFFFF;
+  --ink-muted: #B4B4C6;
+  --ink-subtle: #9A9AAE;
+  --border: #FFFFFF;
+  --blue: #2F86E6;       /* brand blue on dark (light theme: #0F69C0) */
+  --blue-solid: #0F69C0;
+  --magenta: #E8399E;    /* brand magenta on dark (light theme: #D81387) */
+  --magenta-solid: #D81387;
+  --yellow: #FFDD09;
+  --on-yellow: #0B0B10;
+  --paper: #FFFFFF;
+  --on-paper: #0B0B10;
+  --stroke: 2.5px;
+  --off-card: 9px;
+  --off-row: 6px;
+  --brand: #0F69C0;      /* used by the selfie frame */
+  --f-display: 'Rubik One', 'Rubik', 'Heebo', system-ui, sans-serif;
+  --f-heading: 'Rubik', 'Heebo', system-ui, sans-serif;
+  --f-body: 'Heebo', 'Rubik', system-ui, sans-serif;
 }

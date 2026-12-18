@@ -1,27 +1,27 @@
 import { useId, useMemo, useState } from 'react';
 import { duckSvg } from '../duck.js';
 
-// Codex-generated PNGs (public/ducks/duck-<id>.png) are used when present; otherwise the vector duck.
+// Duck art lives in public/ducks/duck-<id>.png (square, side profile facing right, transparent).
+// If a file is missing, a vector duck is drawn instead.
 const pngStatus = {};
 
 export default function Duck({ color, flip = false, silhouette = false, size = 64, className = '', style }) {
   const uid = useId().replace(/[^a-z0-9]/gi, '');
-  const svg = useMemo(() => duckSvg(color, { flip, uid, silhouette }), [color, flip, uid, silhouette]);
-  const src = `/ducks/duck-${color}.png`;
-  const [png, setPng] = useState(pngStatus[color] === true);
-  const tryPng = !silhouette && pngStatus[color] !== false;
+  const [failed, setFailed] = useState(pngStatus[color] === false);
+  const svg = useMemo(() => (failed ? duckSvg(color, { flip, uid, silhouette }) : ''), [failed, color, flip, uid, silhouette]);
   return (
-    <span className={`duck ${className}`} style={{ width: size, height: size * 0.78, ...style }}>
-      {tryPng && (
+    <span className={`duck ${silhouette ? 'sil' : ''} ${color === 8 ? 'dark' : ''} ${className}`} style={{ width: size, height: size, ...style }}>
+      {failed ? (
+        <span className="duck-svg" dangerouslySetInnerHTML={{ __html: svg }} />
+      ) : (
         <img
-          src={src}
+          src={`/ducks/duck-${color}.png`}
           alt=""
-          style={{ display: png ? 'block' : 'none', transform: flip ? 'scaleX(-1)' : undefined }}
-          onLoad={() => { pngStatus[color] = true; setPng(true); }}
-          onError={() => { pngStatus[color] = false; setPng(false); }}
+          draggable="false"
+          style={{ transform: flip ? 'scaleX(-1)' : undefined }}
+          onError={() => { pngStatus[color] = false; setFailed(true); }}
         />
       )}
-      {!png && <span className="duck-svg" dangerouslySetInnerHTML={{ __html: svg }} />}
     </span>
   );
 }

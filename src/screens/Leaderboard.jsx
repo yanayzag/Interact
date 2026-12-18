@@ -12,7 +12,7 @@ export default function Leaderboard({ me, backend }) {
   const podium = ranked.slice(0, 3);
   return (
     <div className="screen lb-screen">
-      <h2 className="screen-title">לוח הישגים</h2>
+      <div className="screen-head"><span className="kicker">מי אסף הכי הרבה?</span><h2 className="screen-title">לוח <em>הישגים</em></h2></div>
       <div className="lb-summary">
         <div><b>{players.length}</b><span>משתתפים</span></div>
         <div><b>{totalSwaps}</b><span>החלפות בכנס</span></div>
