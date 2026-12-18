@@ -1,12 +1,21 @@
 import { initializeApp } from 'firebase/app';
 import {
-  getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut as fbSignOut,
+  getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, getRedirectResult, signOut as fbSignOut,
 } from 'firebase/auth';
 import {
   getFirestore, doc, getDoc, onSnapshot, runTransaction, collection, query, orderBy, limit,
   addDoc, deleteDoc, serverTimestamp,
 } from 'firebase/firestore';
 import { computeSwap, newDucks, pickLeastUsedColor, randomCode, SwapError } from './logic.js';
+
+function authMessage(e) {
+  const map = {
+    'auth/unauthorized-domain': 'הדומיין של האתר לא מאושר ב-Firebase (Authentication → Settings → Authorized domains)',
+    'auth/operation-not-allowed': 'התחברות עם Google לא הופעלה ב-Firebase',
+    'auth/network-request-failed': 'בעיית רשת – נסו שוב',
+  };
+  return map[e?.code] || `ההתחברות נכשלה (${e?.code || e?.message || 'שגיאה'})`;
+}
 
 export function createFirebaseBackend(config) {
   const app = initializeApp(config);
@@ -53,10 +62,16 @@ export function createFirebaseBackend(config) {
 
   return {
     mode: 'firebase',
-    onAuth(cb) {
+    onAuth(cb, onError = () => {}) {
+      getRedirectResult(auth).catch((e) => onError(authMessage(e)));
       return onAuthStateChanged(auth, async (u) => {
         if (!u) return cb(null);
-        try { await ensureUser(u); } catch (e) { console.error(e); }
+        try { await ensureUser(u); } catch (e) {
+          console.error(e);
+          onError(e.code === 'permission-denied' ? 'אין הרשאה למסד הנתונים – צריך לפרסם את כללי האבטחה ב-Firestore' : 'יצירת המשתמש נכשלה: ' + (e.message || e));
+          await fbSignOut(auth);
+          return cb(null);
+        }
         cb({ uid: u.uid, name: u.displayName, photo: u.photoURL });
       });
     },
@@ -66,7 +81,7 @@ export function createFirebaseBackend(config) {
       } catch (e) {
         if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment'].includes(e.code)) {
           await signInWithRedirect(auth, provider);
-        } else if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') throw e;
+        } else if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') throw new Error(authMessage(e));
       }
     },
     signOut: () => fbSignOut(auth),

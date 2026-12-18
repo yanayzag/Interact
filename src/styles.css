@@ -66,6 +66,7 @@ h1, h2, h3, p { margin: 0; }
   background: var(--surface); border: var(--stroke) solid var(--border); box-shadow: calc(var(--off-row) * -1) var(--off-row) 0 var(--blue); font-weight: 700; font-size: 16px; }
 .event-chip strong { font-family: var(--f-heading); font-size: 22px; color: var(--yellow); }
 .btn-google { width: 100%; max-width: 360px; position: relative; z-index: 1; }
+.auth-error { margin-top: 16px; position: relative; z-index: 1; max-width: 360px; background: var(--magenta-solid); color: #fff; border: var(--stroke) solid var(--border); padding: 10px 14px; font-weight: 700; font-size: 14px; }
 .demo-note { margin-top: 18px; font-size: 12px; color: var(--ink-subtle); position: relative; z-index: 1; }
 
 /* ---------- rules ---------- */

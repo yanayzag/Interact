@@ -34,7 +34,8 @@ export default function App() {
   const [signing, setSigning] = useState(false);
   const lastErr = useRef({ code: '', at: 0 });
 
-  useEffect(() => backend.onAuth(setUser), []);
+  const [authError, setAuthError] = useState('');
+  useEffect(() => backend.onAuth(setUser, setAuthError), []);
   useEffect(() => {
     if (!user) { setMe(null); return; }
     return backend.watchMe(user.uid, setMe);
@@ -73,9 +74,9 @@ export default function App() {
 
   if (user === undefined) return <div className="boot"><Logo height={40} /></div>;
   if (!user || !me) {
-    return <Splash demo={backend.mode === 'demo'} busy={signing || (user && !me)} onSignIn={async () => {
-      setSigning(true);
-      try { await backend.signIn(); } catch (e) { alert(e.message); } finally { setSigning(false); }
+    return <Splash demo={backend.mode === 'demo'} error={authError} busy={signing || (user && !me)} onSignIn={async () => {
+      setSigning(true); setAuthError('');
+      try { await backend.signIn(); } catch (e) { setAuthError(e.message); } finally { setSigning(false); }
     }} />;
   }
   if (showRules) return <Rules me={me} onDone={() => { localStorage.setItem('rules-seen-' + me.uid, '1'); setShowRules(false); }} />;
