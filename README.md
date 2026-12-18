@@ -22,6 +22,8 @@ npm run dev
 בלי קובץ `.env.local` האפליקציה רצה ב**מצב הדגמה**: הכול נשמר בדפדפן, עם משתתפים מדומים וכפתור "החלפה עם משתתף אקראי".
 
 ## חיבור ל-Firebase (לכנס האמיתי)
+הפרויקט מחובר ל-Firebase `learnin-ducks` (ההגדרות ב-`.env.production`; `npm run dev` נשאר במצב הדגמה אלא אם יוצרים `.env.local`).
+
 1. צרו פרויקט ב-Firebase → הוסיפו Web App.
 2. Authentication → Sign-in method → הפעילו **Google**. הוסיפו את הדומיין של האתר ל-Authorized domains.
 3. Firestore Database → Create database (production mode).
