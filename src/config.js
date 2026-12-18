@@ -7,7 +7,7 @@ export const EVENT = {
 };
 
 // Link to the LearnIN community on LinkedIn (used by the selfie "share to community" button)
-export const COMMUNITY_URL = 'https://www.linkedin.com/';
+export const COMMUNITY_URL = 'https://www.linkedin.com/groups/13078401/';
 export const HASHTAGS = '#LearnIN #ברווזיLearnIN';
 
 export const LOGO_URL = '/logo.png';
