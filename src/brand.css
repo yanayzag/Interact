@@ -1,0 +1,12 @@
+/* ---- LearnIN brand tokens: swap these to match the official brand book ---- */
+:root {
+  --brand: #1B4DDB;        /* the one dominant colour */
+  --brand-dark: #0B1F5C;
+  --brand-soft: #E8EEFF;
+  --ink: #0E1630;
+  --muted: #6B7590;
+  --bg: #F4F6FB;
+  --card: #FFFFFF;
+  --radius: 20px;
+  --font: 'Rubik', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}

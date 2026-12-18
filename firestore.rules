@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.swaps == 0;
+      // owner can update own doc; another player may only touch the swap fields (during a swap transaction)
+      allow update: if signedIn() && (
+        request.auth.uid == uid ||
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['ducks', 'swaps', 'partners', 'lastSwap', 'completedAt'])
+      );
+    }
+    match /codes/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+    }
+    match /meta/colors {
+      allow read, write: if signedIn();
+    }
+    match /swaps/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && (request.resource.data.a == request.auth.uid);
+    }
+    match /quacks/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.text is string && request.resource.data.text.size() <= 140;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+  }
+}

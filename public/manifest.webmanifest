@@ -1,0 +1,11 @@
+{
+  "name": "ברווזי LearnIN",
+  "short_name": "ברווזים",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1B4DDB",
+  "theme_color": "#1B4DDB",
+  "dir": "rtl",
+  "lang": "he",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
